@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abhijeet Bairagi | Portfolio</title>
+<meta name="claude:search" content="Portfolio of Abhijeet Bairagi, a computer science undergraduate at IIIT Bhubaneswar. Shows Python and generative AI projects, skills, coding ratings, achievements and profile links in a green chessboard-inspired layout with clickable profile cards and expandable projects.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f2f5ef;--ink:#15231b;--soft:#4d5f54;--green:#1f5c42;--line:#c5d1c4;--gold:#a87412;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101c16;--ink:#e8efe6;--soft:#a3b5a8;--green:#7fc4a0;--line:#2c4134;--gold:#e0ae4c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101c16;--ink:#e8efe6;--soft:#a3b5a8;--green:#7fc4a0;--line:#2c4134;--gold:#e0ae4c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:28px 22px 56px}
+a{color:var(--green);text-underline-offset:4px}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:22px}
+header{padding:64px 0 40px}
+h1{font-size:clamp(3rem,12vw,6.5rem);line-height:.95;font-weight:800;letter-spacing:-.03em}
+header p{max-width:36em;margin:24px 0;font-size:1.2rem;color:var(--soft)}
+.board{display:grid;grid-template-columns:repeat(2,1fr);border:2px solid var(--green)}
+.board div{padding:22px}
+.board div:nth-child(1),.board div:nth-child(4){background:var(--green);color:var(--bg)}
+.board b{display:block;font-size:clamp(2rem,7vw,3.2rem);line-height:1.1}
+@media(min-width:700px){.board{grid-template-columns:repeat(4,1fr)}.board div:nth-child(4){background:none;color:inherit}.board div:nth-child(3){background:var(--green);color:var(--bg)}}
+section{padding-top:72px}
+h2{font-size:2rem;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.row{display:grid;gap:8px 32px;padding:26px 0;border-bottom:1px solid var(--line)}
+@media(min-width:700px){.row{grid-template-columns:230px 1fr}}
+h3{font-size:1.2rem;line-height:1.3}
+.row small{display:block;font-size:.9rem;color:var(--gold);font-weight:600;margin-top:6px}
+ul{padding-left:18px}
+
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);padding:12px 0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
+.bar a,.btn{display:inline-block;text-decoration:none;font-weight:600;border:2px solid var(--green);border-radius:99px;padding:5px 16px}
+.bar{gap:8px}
+.bar a:hover,.btn:hover,.btn.main{background:var(--green);color:var(--bg)}
+header{margin-top:20px;padding:40px 28px;border-radius:28px;color:#fff;background:repeating-conic-gradient(#ffffff0d 0 25%,transparent 0 50%) 0 0/80px 80px,linear-gradient(135deg,#0d3b2a,#1f7a53)}
+header p{color:#e3f3e9}
+#type{display:block;min-height:1.6em;font-size:1.4rem;font-weight:800;color:#ffd166}
+header .btn{color:#fff;border-color:#fff;margin:0 8px 10px 0;padding:10px 22px}
+header .btn.main,header .btn:hover{background:#ffd166;border-color:#ffd166;color:#15231b}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px;margin-top:22px}
+.card{display:block;padding:22px 18px;border-radius:20px;color:#fff;text-decoration:none;background:var(--c);transition:transform .2s}
+.card:hover,.card:focus-visible{transform:translateY(-6px) rotate(-1deg)}
+.card b{display:block;font-size:1.35rem}
+.card strong{display:block;font-size:2.2rem;margin:8px 0}
+details{margin-top:16px;border:2px solid var(--line);border-radius:18px;padding:18px 20px}
+details[open],details:hover{border-color:var(--green)}
+summary{cursor:pointer;font-size:1.3rem;font-weight:800}
+details small{display:block;color:var(--gold);font-weight:600;margin:8px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:2px 12px}
+</style>
+</head>
+<body>
+<main>
+<nav class="bar"><a href="#profiles">Profiles</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a></nav>
+<header>
+<h1>Abhijeet<br>Bairagi</h1>
+<span id="type">Python developer</span>
+<p>Computer science undergraduate at IIIT Bhubaneswar, building generative AI applications and solving DSA problems.</p>
+<a class="btn main" href="#projects">See my projects</a><a class="btn" href="mailto:bairagiabhijeet904@gmail.com">Email me</a>
+</header>
+<section id="profiles">
+<h2>Click to visit my profiles</h2>
+<div class="cards">
+<a class="card" style="--c:#a85d00" href="https://leetcode.com/u/bairagiabhijeet90/" target="_blank" rel="noopener"><b>LeetCode</b><strong>1951</strong>Peak rating, top 2%</a>
+<a class="card" style="--c:#237a3b" href="https://www.geeksforgeeks.org/profile/matrix404" target="_blank" rel="noopener"><b>GeeksforGeeks</b><strong>6th</strong>Rank in college</a>
+<a class="card" style="--c:#3b4bb8" href="https://neetcode.io/user/PristineKrayt750" target="_blank" rel="noopener"><b>NeetCode</b><strong>Top 3%</strong>Problem solving</a>
+<a class="card" style="--c:#30363d" href="https://github.com/abhijeet1911" target="_blank" rel="noopener"><b>GitHub</b><strong>Code</strong>abhijeet1911</a>
+<a class="card" style="--c:#0a66c2" href="https://www.linkedin.com/in/abhijeet-bairagi-4670bb36a/" target="_blank" rel="noopener"><b>LinkedIn</b><strong>Connect</strong>Abhijeet Bairagi</a>
+</div>
+<p style="margin-top:18px">1000+ DSA problems solved, Chess.com rating 1800, CGPA 8.30.</p>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+<p style="margin-top:14px">Click a project to open its details.</p>
+<details><summary>College AI Assistant</summary><small>Python, Streamlit, LangChain, Gemini API, FAISS</small><ul><li>Answers students’ questions about college syllabi and notices, so they don’t have to search PDFs.</li><li>Uses a RAG pipeline: PDF ingestion, chunking, embeddings, FAISS search and Gemini responses based on the retrieved passages.</li></ul></details>
+<details><summary>AI Data Analyst Agent</summary><small>Python, SQL, SQLite, Gemini API, Pandas, Streamlit</small><ul><li>Turns English or Hinglish questions into SQL and returns insights with charts.</li><li>Inspects the schema and corrects failed queries in a Think–Act–Observe loop.</li><li>Stays safe with read-only access, SELECT-only validation, row limits and a step cap.</li></ul></details>
+<details><summary>AI Sentiment Analyzer</summary><small>Python, Flask, Scikit-learn, Render</small><ul><li>Classifies text as positive or negative using Multinomial Naive Bayes and bag-of-words features.</li><li>Serves predictions from a Flask endpoint with a simple web interface.</li></ul></details>
+</section>
+
+<section id="skills">
+<h2>Skills</h2>
+<div class="row"><h3>Languages</h3><p class="chips"><span>C++</span><span>Python</span><span>SQL</span></p></div>
+<div class="row"><h3>Generative AI</h3><p class="chips"><span>Gemini API</span><span>RAG</span><span>AI agents</span><span>LangChain</span><span>FAISS</span><span>semantic search</span><span>text-to-SQL</span></p></div>
+<div class="row"><h3>Machine learning</h3><p class="chips"><span>Regression</span><span>classification</span><span>clustering</span><span>NLP</span><span>deep learning</span><span>feature engineering</span><span>model evaluation</span></p></div>
+<div class="row"><h3>Libraries</h3><p class="chips"><span>NumPy</span><span>Pandas</span><span>Matplotlib</span><span>Scikit-learn</span><span>Statsmodels</span></p></div>
+<div class="row"><h3>Web and tools</h3><p class="chips"><span>HTML</span><span>CSS</span><span>Flask</span><span>REST APIs</span><span>Streamlit</span><span>MySQL</span><span>SQLite</span><span>Linux</span><span>Git</span><span>GitHub</span></p></div>
+<div class="row"><h3>CS fundamentals</h3><p class="chips"><span>Data structures and algorithms</span><span>OOP</span><span>DBMS</span><span>operating systems</span></p></div>
+</section>
+
+<section id="achievements">
+<h2>Achievements and education</h2>
+<div class="row"><h3>Amazon ML Summer School</h3><p>Selected for the 2026 programme.</p></div>
+<div class="row"><h3>Competitive coding</h3><p>Top 3% on NeetCode and ranked 6th in college on GeeksforGeeks.</p></div>
+<div class="row"><h3>Chess and culture</h3><p>Branch chess captain and inter-branch winner. I also take part in music and cultural events.</p></div>
+<div class="row"><h3>IIIT Bhubaneswar<small>2023 to 2027 (expected)</small></h3><p>B.Tech in Computer Science and Engineering.</p></div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p style="padding:22px 0">Email me at <a href="mailto:bairagiabhijeet904@gmail.com">bairagiabhijeet904@gmail.com</a></p>
+<nav>
+<a href="https://www.linkedin.com/in/abhijeet-bairagi-4670bb36a/" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://github.com/abhijeet1911" target="_blank" rel="noopener">GitHub</a>
+<a href="https://leetcode.com/u/bairagiabhijeet90/" target="_blank" rel="noopener">LeetCode</a>
+<a href="https://www.geeksforgeeks.org/profile/matrix404" target="_blank" rel="noopener">GeeksforGeeks</a>
+<a href="https://neetcode.io/user/PristineKrayt750" target="_blank" rel="noopener">NeetCode</a>
+</nav>
+</section>
+</main>
+<script>
+const roles=["Python developer","Generative AI builder","DSA problem solver","Chess player"],el=document.getElementById("type");
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+let r=0,n=roles[0].length,d=-1;
+(function tick(){n+=d;el.textContent=roles[r].slice(0,n);let w=d<0?40:80;
+if(n===0){d=1;r=(r+1)%roles.length}else if(n===roles[r].length){d=-1;w=1600}
+setTimeout(tick,w)})();}
+</script>
+</body>
+</html>
