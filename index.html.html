@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abhijeet Bairagi | Portfolio</title>
+<meta name="claude:search" content="Portfolio of Abhijeet Bairagi, a computer science student at IIIT Bhubaneswar. It has an animated particle background, a clickable query console, tilting project and coding profile cards, skills and achievements.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f4ff;--ink:#11132b;--soft:#4b4f75;--card:#ffffffcc;--line:#11132b1f;--a:#6d28d9;--b:#0e7490;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#070918;--ink:#eef0ff;--soft:#a5a9d1;--card:#12152cb8;--line:#ffffff1c;--a:#a78bfa;--b:#22d3ee}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#070918;--ink:#eef0ff;--soft:#a5a9d1;--card:#12152cb8;--line:#ffffff1c;--a:#a78bfa;--b:#22d3ee}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 Sora,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:9}
+canvas,.glow{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.glow{background:radial-gradient(40% 40% at 15% 15%,#7c3aed40,transparent),radial-gradient(40% 45% at 90% 40%,#06b6d438,transparent),radial-gradient(45% 40% at 40% 100%,#db277730,transparent)}
+nav{position:sticky;top:calc(12px + env(safe-area-inset-top,0px));z-index:10;width:max-content;max-width:94%;margin:12px auto;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:6px;border:1px solid var(--line);border-radius:30px;background:var(--card);backdrop-filter:blur(14px)}
+nav a{color:var(--ink);text-decoration:none;padding:5px 13px;border-radius:30px;font-size:.85rem}
+nav a:hover{background:var(--a);color:var(--bg)}
+main{max-width:1080px;margin:auto;padding:0 20px 60px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:center;min-height:560px;padding:50px 0}
+h1{font-size:clamp(3rem,9vw,5.6rem);line-height:1;letter-spacing:-.04em;font-weight:800;background:linear-gradient(90deg,var(--a),var(--b),#ec4899,var(--a));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite;padding-bottom:8px}
+@keyframes flow{to{background-position:300%}}
+#type{font-size:1.35rem;font-weight:600;min-height:2.4em;margin-top:12px}
+#type::after{content:"|";color:var(--b)}
+.lead{color:var(--soft);max-width:32em;margin-bottom:26px}
+.btn{display:inline-block;font:600 .95rem Sora,sans-serif;padding:12px 24px;margin:0 10px 10px 0;border-radius:40px;border:1px solid var(--a);color:var(--ink);background:none;text-decoration:none;cursor:pointer;transition:.25s}
+.btn:hover,.btn.go{background:linear-gradient(90deg,#7c3aed,#0e7490);color:#fff;box-shadow:0 8px 30px #7c3aed66}
+.term{background:#0b0e1f;color:#dbe0ff;border:1px solid #ffffff22;border-radius:18px;box-shadow:0 30px 80px #7c3aed45;padding:18px;font:13px/1.7 "JetBrains Mono",monospace}
+.term p{margin-bottom:10px;color:#8f96c4}
+.term button{font:inherit;cursor:pointer;color:#67e8f9;background:#ffffff0f;border:1px solid #ffffff22;border-radius:8px;padding:4px 10px;margin:0 6px 8px 0}
+.term button:hover,.term button.on{background:#7c3aed;color:#fff}
+pre{white-space:pre-wrap;min-height:170px;border-top:1px solid #ffffff1c;padding-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:16px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;color:var(--ink);text-decoration:none;backdrop-filter:blur(10px);transition:transform .15s,border-color .3s}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(240px at var(--x,50%) var(--y,50%),#8b5cf638,transparent);opacity:0;transition:.3s}
+.card:hover::after{opacity:1}.card:hover{border-color:var(--a)}
+.num{display:block;font-size:2.6rem;font-weight:800;color:var(--a)}
+h2{font-size:clamp(1.8rem,5vw,2.6rem);margin:90px 0 24px;letter-spacing:-.02em}
+.proj{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.proj h3{font-size:1.3rem;line-height:1.35}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0;font:12px "JetBrains Mono",monospace}
+.flow span{border:1px solid var(--b);border-radius:8px;padding:3px 8px;animation:pulse 4s infinite;animation-delay:calc(var(--i)*.5s)}
+@keyframes pulse{8%{background:var(--b);color:var(--bg)}20%{background:transparent}}
+summary{cursor:pointer;color:var(--a);font-weight:600}
+details p{margin-top:10px;color:var(--soft)}
+.marq{overflow:hidden;margin:20px 0;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marq div{display:flex;width:max-content;gap:12px;animation:run 40s linear infinite}
+.marq:hover div{animation-play-state:paused}
+@keyframes run{to{transform:translateX(-50%)}}
+.marq span{padding:10px 20px;border:1px solid var(--line);border-radius:30px;background:var(--card);white-space:nowrap}
+.link strong{display:block;font-size:1.6rem;margin:6px 0;color:var(--b)}
+.end{text-align:center;margin-top:90px}
+.end h2{margin-top:0}
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+.looks{position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:10;width:max-content;max-width:96%;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px;margin-bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:30px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(14px)}
+.looks button{font:600 .8rem Sora,sans-serif;cursor:pointer;color:var(--ink);background:none;border:1px solid var(--line);border-radius:30px;padding:5px 12px}
+.looks button[aria-pressed=true]{background:var(--a);color:var(--bg)}
+main{padding-bottom:130px}
+[data-look=hacker]{color-scheme:dark;--bg:#020604;--ink:#d6ffe0;--soft:#86b894;--card:#06120bdd;--line:#22ff6640;--a:#35f07a;--b:#a3e635;font-family:'JetBrains Mono',monospace}
+[data-look=chess]{color-scheme:light;--bg:#efe4cf;--ink:#2b1d12;--soft:#6b5744;--card:#fffaf0ee;--line:#6b442633;--a:#7a4a24;--b:#2f6b45;font-family:Georgia,serif;background:repeating-conic-gradient(#b5885826 0 25%,#efe4cf 0 50%) 0 0/120px 120px}
+[data-look=minimal]{color-scheme:light;--bg:#fff;--ink:#111;--soft:#555;--card:#fff;--line:#ddd;--a:#111;--b:#1d4ed8}
+[data-look=sunset]{color-scheme:dark;--bg:#1b0b22;--ink:#fff1e8;--soft:#d9b3c4;--card:#32123acc;--line:#ffb38a33;--a:#ff8a5c;--b:#ffd166}
+[data-look=chess] .glow,[data-look=chess] canvas,[data-look=minimal] .glow,[data-look=minimal] canvas,[data-look=hacker] .glow{display:none}
+[data-look=chess] h1,[data-look=minimal] h1,[data-look=hacker] h1{animation:none;background:none;color:var(--a)}
+[data-look=sunset] h1{background-image:linear-gradient(90deg,#ff8a5c,#ffd166,#ff5c8a,#ff8a5c)}
+[data-look=sunset] .glow{background:radial-gradient(60% 55% at 80% 10%,#ff6b3d55,transparent),radial-gradient(55% 60% at 10% 90%,#e0338866,transparent)}
+[data-look=chess] :is(.btn.go,.btn:hover),[data-look=minimal] :is(.btn.go,.btn:hover),[data-look=hacker] :is(.btn.go,.btn:hover),[data-look=sunset] :is(.btn.go,.btn:hover){background:var(--a);color:var(--bg);box-shadow:none}
+[data-look=hacker] :is(.card,.term,.btn,nav,nav a,.looks,.looks button,.marq span){border-radius:2px}
+[data-look=hacker] .term{color:#8dffad;box-shadow:0 0 40px #35f07a33}
+[data-look=minimal] .card{border-radius:6px}
+[data-look=minimal] .term{box-shadow:none}
+</style>
+</head>
+<body>
+<div class="glow"></div><canvas id="net"></canvas>
+<div class="looks" role="group" aria-label="Choose a style"><button data-look="neon">Neon</button><button data-look="hacker">Hacker</button><button data-look="chess">Chess</button><button data-look="minimal">Minimal</button><button data-look="sunset">Sunset</button></div>
+<nav><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#profiles">Profiles</a><a href="#wins">Achievements</a><a href="#contact">Contact</a></nav>
+<main>
+<header class="hero">
+<div>
+<h1>Abhijeet<br>Bairagi</h1>
+<div id="type">I build AI applications</div>
+<p class="lead">Computer science undergraduate at IIIT Bhubaneswar, working with Python, generative AI and data structures.</p>
+<a class="btn go" href="#projects">See my projects</a><a class="btn" href="#contact">Contact me</a>
+</div>
+<div class="term">
+<p>Ask my database. Click a query:</p>
+<button class="on" data-q="about">about</button><button data-q="stack">stack</button><button data-q="coding">coding</button><button data-q="fun">fun</button>
+<pre id="out" aria-live="polite"></pre>
+</div>
+</header>
+
+<div class="grid rv">
+<div class="card"><span class="num" data-n="1951">1951</span>LeetCode peak rating</div>
+<div class="card"><span class="num" data-n="1000" data-s="+">1000+</span>DSA problems solved</div>
+<div class="card"><span class="num" data-n="1800">1800</span>Chess.com rating</div>
+<div class="card"><span class="num" data-n="8.3" data-d="2">8.30</span>CGPA</div>
+</div>
+
+<h2 id="projects">Projects</h2>
+<div class="grid proj rv">
+<article class="card"><h3>College AI Assistant</h3><div class="flow"><span style="--i:0">PDF</span><span style="--i:1">chunks</span><span style="--i:2">FAISS</span><span style="--i:3">Gemini</span><span style="--i:4">answer</span></div><details><summary>How it works</summary><p>A RAG assistant that answers questions about college syllabi and notices, with responses grounded in retrieved passages. Built with Python, LangChain and Streamlit.</p></details></article>
+<article class="card"><h3>AI Data Analyst Agent</h3><div class="flow"><span style="--i:0">question</span><span style="--i:1">SQL</span><span style="--i:2">run</span><span style="--i:3">self-correct</span><span style="--i:4">chart</span></div><details><summary>How it works</summary><p>Turns English or Hinglish questions into SQL and returns insights with charts. Read-only access, SELECT-only validation, row limits and a step cap keep queries safe.</p></details></article>
+<article class="card"><h3>AI Sentiment Analyzer</h3><div class="flow"><span style="--i:0">text</span><span style="--i:1">bag of words</span><span style="--i:2">Naive Bayes</span><span style="--i:3">positive or negative</span></div><details><summary>How it works</summary><p>A Flask web app using Scikit-learn. The saved model and vectorizer are reused, so it does not retrain on each request.</p></details></article>
+</div>
+
+<h2 id="skills">Skills</h2>
+<div class="marq" data-l="Python,C++,SQL,LangChain,Gemini API,RAG,AI Agents,FAISS,Text-to-SQL,Semantic Search"></div>
+<div class="marq" data-l="Flask,Streamlit,REST APIs,HTML,CSS,MySQL,SQLite,Linux,Git,GitHub"></div>
+<div class="marq" data-l="NumPy,Pandas,Matplotlib,Scikit-learn,Statsmodels,NLP,Deep Learning,DSA,OOP,DBMS,Operating Systems"></div>
+
+<h2 id="profiles">My profiles</h2>
+<div class="grid rv" id="links">
+<a class="card link" href="https://leetcode.com/u/bairagiabhijeet90/">LeetCode<strong>Top 2%</strong>Visit profile</a>
+<a class="card link" href="https://www.geeksforgeeks.org/profile/matrix404">GeeksforGeeks<strong>6th in college</strong>Visit profile</a>
+<a class="card link" href="https://neetcode.io/user/PristineKrayt750">NeetCode<strong>Top 3%</strong>Visit profile</a>
+<a class="card link" href="https://github.com/abhijeet1911">GitHub<strong>My code</strong>Visit profile</a>
+<a class="card link" href="https://www.linkedin.com/in/abhijeet-bairagi-4670bb36a/">LinkedIn<strong>Connect</strong>Visit profile</a>
+</div>
+
+<h2 id="wins">Achievements and education</h2>
+<div class="grid proj rv">
+<div class="card"><h3>Amazon ML Summer School 2026</h3><p>Selected after clearing the selection process.</p></div>
+<div class="card"><h3>IIIT Bhubaneswar</h3><p>B.Tech in Computer Science and Engineering, 2023 to 2027 (expected).</p></div>
+<div class="card"><h3>Chess and culture</h3><p>Branch chess captain, inter-branch winner and participant in music and cultural events.</p></div>
+</div>
+
+<section class="card end rv" id="contact"><h2>Let’s work together</h2><a class="btn go" href="mailto:bairagiabhijeet904@gmail.com">Email me</a><button class="btn" id="copy">Copy email address</button><p>bairagiabhijeet904@gmail.com</p></section>
+</main>
+<script>
+const $=s=>document.querySelectorAll(s),calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("#links a").forEach(a=>{a.target="_blank";a.rel="noopener"});
+const Q={about:"> SELECT * FROM abhijeet;\n\nname    : Abhijeet Bairagi\ncollege : IIIT Bhubaneswar\nbranch  : Computer Science\nbatch   : 2023-2027",stack:"> SELECT skill FROM stack;\n\nPython, C++, SQL\nLangChain, FAISS, Gemini API\nFlask, Streamlit, Scikit-learn",coding:"> SELECT * FROM coding;\n\nleetcode : 1951 peak (top 2%)\nneetcode : top 3%\nsolved   : 1000+ problems",fun:"> SELECT * FROM hobbies;\n\nchess : 1800, branch captain\nalso  : music and cultural events"};
+const out=document.getElementById("out");let t;
+function run(k){clearInterval(t);let i=0;if(calm){out.textContent=Q[k];return}t=setInterval(()=>{out.textContent=Q[k].slice(0,i+=2);if(i>=Q[k].length)clearInterval(t)},18)}
+$(".term button").forEach(b=>b.onclick=()=>{$(".term button").forEach(x=>x.classList.toggle("on",x===b));run(b.dataset.q)});run("about");
+$(".marq").forEach(m=>{const h=m.dataset.l.split(",").map(x=>"<span>"+x+"</span>").join("");m.innerHTML="<div>"+h+h+"</div>"});
+document.getElementById("copy").onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText("bairagiabhijeet904@gmail.com");b.textContent="Email copied"}catch{b.textContent="Select the address below"}};
+if(!calm){
+const roles=["I build AI applications","I turn questions into SQL","I solve DSA problems","I play competitive chess"],el=document.getElementById("type");let r=0,n=roles[0].length,d=-1;
+(function tick(){n+=d;el.textContent=roles[r].slice(0,n);let w=d<0?30:65;if(!n){d=1;r=(r+1)%roles.length}else if(n===roles[r].length){d=-1;w=1700}setTimeout(tick,w)})();
+$(".card:not(.end)").forEach(c=>{c.onpointermove=e=>{const b=c.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;c.style.setProperty("--x",x+"px");c.style.setProperty("--y",y+"px");if(e.pointerType==="mouse")c.style.transform=`perspective(700px) rotateX(${(.5-y/b.height)*9}deg) rotateY(${(x/b.width-.5)*9}deg)`};c.onpointerleave=()=>c.style.transform=""});
+const c=document.getElementById("net"),g=c.getContext("2d"),m={x:-999,y:-999};let P=[];
+const size=()=>{c.width=innerWidth;c.height=innerHeight;P=Array.from({length:Math.min(90,innerWidth/14|0)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,u:Math.random()-.5,v:Math.random()-.5}))};
+size();addEventListener("resize",size);addEventListener("pointermove",e=>{m.x=e.clientX;m.y=e.clientY});
+(function draw(){g.clearRect(0,0,c.width,c.height);g.fillStyle=g.strokeStyle=getComputedStyle(document.body).getPropertyValue("--a");
+P.forEach((p,i)=>{p.x+=p.u;p.y+=p.v;if(p.x<0||p.x>c.width)p.u*=-1;if(p.y<0||p.y>c.height)p.v*=-1;g.globalAlpha=.7;g.beginPath();g.arc(p.x,p.y,1.8,0,7);g.fill();
+[...P.slice(i+1),m].forEach(q=>{const k=Math.hypot(p.x-q.x,p.y-q.y);if(k<130){g.globalAlpha=(1-k/130)*.5;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(q.x,q.y);g.stroke()}})});requestAnimationFrame(draw)})();
+}
+if("IntersectionObserver" in window&&!calm){
+document.documentElement.classList.add("js");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");io.unobserve(e.target);
+e.target.querySelectorAll("[data-n]").forEach(s=>{const end=+s.dataset.n,d=+(s.dataset.d||0),t0=performance.now();(function f(t){const p=Math.max(0,Math.min(1,(t-t0)/1400));s.textContent=(end*p).toFixed(d)+(s.dataset.s||"");if(p<1)requestAnimationFrame(f)})(t0)})}),{threshold:.1});
+$(".rv").forEach(x=>io.observe(x));
+}
+const DEFAULT_LOOK="neon";
+function setLook(k){document.body.dataset.look=k;$(".looks button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.look===k));try{localStorage.setItem("look",k)}catch{}}
+$(".looks button").forEach(b=>b.onclick=()=>setLook(b.dataset.look));
+let saved;try{saved=localStorage.getItem("look")}catch{}
+setLook(saved||DEFAULT_LOOK);
+</script>
+</body>
+</html>
